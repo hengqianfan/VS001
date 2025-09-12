@@ -1,18 +1,10 @@
 <template>
     <div class="xMain-all">
+
+        <RouterView />
+
         <!-- <div class="xBanner"> </div> -->
-        <div class="card-one">
-            文本、文本、文本
-        </div>
 
-        <div class="card-one">
-        </div>
-
-        <div class="card-one">
-        </div>
-
-        <div class="card-one">
-        </div>
     </div>
 </template>
 
@@ -38,18 +30,5 @@
 
     }
 
-    .card-one {
-        width: 80%;
-        margin: 20px auto;
-        height: 500px;
-        background-color: white;
-        font-size: 40px;
-        text-align: center;
-
-
-        box-shadow: 5px 5px 12px #dedede,
-            -5px -5px 12px #f3f1f1;
-
-    }
 }
 </style>

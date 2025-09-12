@@ -9,6 +9,7 @@ import xFoot from './components/xFoot/index.vue'
 <template>
   <div class="app-all">
     <xNav />
+
     <xMain />
     <xFoot />
 

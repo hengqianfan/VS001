@@ -1,15 +1,28 @@
 <template>
     <div class="nav-all">
         <div class="nav-info">
-            <img src="@/asset/logo.png" class="nav-logo">
 
-            <div class="nav-siteTitle">{{ metaData.siteTitle }}</div>
+            <router-link to="/" @click="changeIndex(0)">
+                <img src="@/asset/logo.png" class="nav-logo">
+            </router-link>
+            <div class="nav-siteTitle" @click="changeIndex(0)">
+                <router-link to="/"> {{ webConfig.siteTitle }}</router-link>
+            </div>
         </div>
 
         <div class="nav-menu">
-            <div :class="[`nav-menu-item`, { active: nowNavMenuItemIndex == index }]"
-                v-for="(item, index) in metaData.navList" @click="changeIndex(index)">{{ item.name }} {{ item.icon }}
-            </div>
+
+            <RouterLink :to="item.link" :class="['nav-menu-item', { 'active': nowNavMenuItemIndex == index }]"
+                v-for="(item, index) in webConfig.navList" @click="changeIndex(index)">
+                {{ item.name }}
+                {{ item.icon }}
+
+            </RouterLink>
+
+
+
+
+
 
 
 
@@ -18,11 +31,18 @@
 </template>
 
 <script lang="ts" setup>
-import { metaData } from '@/data/main'
+import { webConfig } from '@/config/config'
 import { ref } from 'vue';
-const nowNavMenuItemIndex = ref<number>(2)
+import router from '../../router/index';
+
+
+const nowNavMenuItemIndex = ref<number>(0)
 const changeIndex = (index: number) => {
     nowNavMenuItemIndex.value = index
+}
+
+const toHome = () => {
+    router.replace({ path: '/' })
 }
 </script>
 
@@ -75,6 +95,11 @@ const changeIndex = (index: number) => {
             margin-left: 20px;
             font-family: '优设标题黑';
             color: rgb(34, 30, 30);
+
+            a {
+                text-decoration: none;
+                color: black;
+            }
         }
     }
 
@@ -97,6 +122,7 @@ const changeIndex = (index: number) => {
             color: rgb(23, 21, 21);
             font-size: 15px;
             font-weight: 800;
+            text-decoration: none;
 
 
         }
