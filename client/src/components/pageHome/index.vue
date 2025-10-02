@@ -9,7 +9,7 @@
                     <router-link to="/case">{{ `项目案例` }}</router-link>
                 </div>
                 <div class="card-intro-button">
-                    <router-link to="/contact">{{ `联系我们` }}</router-link>
+                    <router-link to="/contack">{{ `联系我们` }}</router-link>
                 </div>
 
             </div>
